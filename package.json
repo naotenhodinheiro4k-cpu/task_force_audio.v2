@@ -3,19 +3,13 @@
   "version": "1.0.0",
   "description": "TASKFORCE AUDIO - Windows desktop player",
   "main": "electron/main.js",
-  "scripts": {
-    "start": "electron .",
-    "dist": "electron-builder --win nsis"
-  },
-  "devDependencies": {
-    "electron": "^34.2.0",
-    "electron-builder": "^26.0.12"
-  },
+  "scripts": { "start": "electron .", "dist": "electron-builder --win nsis" },
+  "devDependencies": { "electron": "^34.2.0", "electron-builder": "^26.0.12" },
   "build": {
     "appId": "pt.taskforce.audio",
     "productName": "TASKFORCE AUDIO",
     "directories": { "output": "release" },
-    "files": ["index.html", "app.js", "style.css", "manifest.webmanifest", "electron/**/*"],
+    "files": ["index.html", "app.js", "style.css", "manifest.webmanifest", "icons/**/*", "electron/**/*"],
     "win": { "target": "nsis", "artifactName": "TASKFORCE-AUDIO-Setup-${version}.${ext}" },
     "nsis": { "oneClick": false, "allowToChangeInstallationDirectory": true, "createDesktopShortcut": true, "createStartMenuShortcut": true }
   }
