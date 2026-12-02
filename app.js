@@ -25,3 +25,12 @@ document.getElementById('showMini').onclick=()=>window.tfDesktop?.showMini();
 document.querySelectorAll('[data-style]').forEach(button=>button.addEventListener('click',()=>{document.querySelectorAll('[data-style]').forEach(b=>b.classList.toggle('active',b===button));const art=document.querySelector('.track-art');art.classList.remove('style-vinyl','style-cd','style-cassette');art.classList.add('style-'+button.dataset.style)}));
 window.tfDesktop?.onMiniControl(action=>{if(action==='play')togglePlay();if(action==='next')next();if(action==='prev'&&tracks.length)play((current-1+tracks.length)%tracks.length)});
 if('serviceWorker'in navigator&&location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(console.error));
+
+window.tfDesktop?.onStopPlayback(() => {
+  audio.pause();
+  audio.currentTime = 0;
+  document.getElementById('play').textContent = '▶';
+  seek.value = 0;
+  document.getElementById('currentTime').textContent = '0:00';
+  desktopState();
+});
