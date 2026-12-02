@@ -3,7 +3,7 @@ const path = require('path');
 let mainWindow, miniWindow, tray;
 function sendToMain(channel, data) { if (mainWindow && !mainWindow.isDestroyed()) mainWindow.webContents.send(channel, data); }
 function createMain() {
-  mainWindow = new BrowserWindow({ width: 1080, height: 780, minWidth: 760, minHeight: 620, backgroundColor: '#0b0c0e', show: false, webPreferences: { preload: path.join(__dirname, 'preload.js'), contextIsolation: true, nodeIntegration: false } });
+  mainWindow = new BrowserWindow({ width: 1080, height: 820, minWidth: 760, minHeight: 620, backgroundColor: '#0b0c0e', show: false, webPreferences: { preload: path.join(__dirname, 'preload.js'), contextIsolation: true, nodeIntegration: false } });
   mainWindow.loadFile(path.join(__dirname, '..', 'index.html'));
   mainWindow.once('ready-to-show', () => mainWindow.show());
   mainWindow.on('close', e => { if (!app.isQuitting) { e.preventDefault(); mainWindow.hide(); } });
@@ -16,7 +16,7 @@ function createMini() {
 function showMini() { if (!miniWindow) createMini(); miniWindow.showInactive(); miniWindow.setAlwaysOnTop(true, 'screen-saver'); }
 app.whenReady().then(() => {
   createMain(); createMini();
-  tray = new Tray(path.join(__dirname, 'tray.png'));
+  tray = new Tray(path.join(__dirname, '..', 'icons', 'icon-192.png'));
   tray.setToolTip('TASKFORCE AUDIO');
   tray.setContextMenu(Menu.buildFromTemplate([
     { label: 'Abrir leitor principal', click: () => { mainWindow.show(); mainWindow.focus(); } },
@@ -31,4 +31,4 @@ ipcMain.on('mini-control', (_e, action) => sendToMain('mini-control', action));
 ipcMain.on('mini-show', () => showMini());
 ipcMain.on('mini-hide', () => miniWindow && miniWindow.hide());
 app.on('will-quit', () => globalShortcut.unregisterAll());
-app.on('window-all-closed', e => { /* Keep tray app running on Windows. */ });
+app.on('window-all-closed', () => { /* Keep tray app running on Windows. */ });
