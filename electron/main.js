@@ -6,7 +6,14 @@ function createMain() {
   mainWindow = new BrowserWindow({ width: 1080, height: 820, minWidth: 760, minHeight: 620, backgroundColor: '#0b0c0e', show: false, webPreferences: { preload: path.join(__dirname, 'preload.js'), contextIsolation: true, nodeIntegration: false } });
   mainWindow.loadFile(path.join(__dirname, '..', 'index.html'));
   mainWindow.once('ready-to-show', () => mainWindow.show());
-  mainWindow.on('close', e => { if (!app.isQuitting) { e.preventDefault(); mainWindow.hide(); } });
+  mainWindow.on('close', e => {
+    if (!app.isQuitting) {
+      e.preventDefault();
+      // Closing the main player should stop audio even though the app remains in the tray.
+      if (!mainWindow.isDestroyed()) mainWindow.webContents.send('stop-playback');
+      mainWindow.hide();
+    }
+  });
 }
 function createMini() {
   miniWindow = new BrowserWindow({ width: 360, height: 150, x: 40, y: 80, frame: false, resizable: true, alwaysOnTop: true, skipTaskbar: true, show: false, backgroundColor: '#151719', webPreferences: { preload: path.join(__dirname, 'preload.js'), contextIsolation: true, nodeIntegration: false } });
