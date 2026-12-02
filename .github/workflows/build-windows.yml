@@ -1,0 +1,36 @@
+name: Build TASKFORCE AUDIO for Windows
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'package.json'
+      - 'electron/**'
+      - 'index.html'
+      - 'app.js'
+      - 'style.css'
+      - '.github/workflows/build-windows.yml'
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Node.js (GitHub runner only)
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Install dependencies
+        run: npm install
+      - name: Build Windows installer
+        run: npm run dist
+      - name: Upload installer
+        uses: actions/upload-artifact@v4
+        with:
+          name: TASKFORCE-AUDIO-Windows-Installer
+          path: release/*.exe
+          if-no-files-found: error
+          retention-days: 14
