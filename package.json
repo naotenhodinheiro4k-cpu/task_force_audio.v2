@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "description": "TASKFORCE AUDIO - Windows desktop player",
   "main": "electron/main.js",
-  "scripts": { "start": "electron .", "dist": "electron-builder --win nsis" },
+  "scripts": { "start": "electron .", "dist": "electron-builder --win nsis --publish never" },
   "devDependencies": { "electron": "^34.2.0", "electron-builder": "^26.0.12" },
   "build": {
     "appId": "pt.taskforce.audio",
